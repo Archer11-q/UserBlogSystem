@@ -1,14 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Blog System</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>博客系统 - 首页</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+    .nav {
+      margin-top: 30px;
+    }
+    .nav a {
+      display: inline-block;
+      margin: 0 15px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .nav a:hover {
+      background-color: #0056b3;
+    }
+    .nav a.register {
+      background-color: #28a745;
+    }
+    .nav a.register:hover {
+      background-color: #218838;
+    }
+    .nav a.articles {
+      background-color: #17a2b8;
+    }
+    .nav a.articles:hover {
+      background-color: #138496;
+    }
+  </style>
 </head>
 <body>
-<h1>Welcome to the User Blog System</h1>
-<a href="login.html">Login</a>
-<a href="register.html">Register</a>
-<a href="articles.html">View Articles</a>
+  <h1>欢迎来到博客系统</h1>
+  
+  <div class="nav">
+    <a href="/login.html">登录</a>
+    <a href="/register.html" class="register">注册</a>
+    <a href="/articles.html" class="articles">查看文章</a>
+  </div>
 </body>
 </html>

@@ -1,6 +1,7 @@
 #include "ConnectionPool.h"
 #include "../utils/Logger.h"
 #include <chrono>
+#include<iostream>
 
 ConnectionPool& ConnectionPool::getInstance() {
     static ConnectionPool instance;

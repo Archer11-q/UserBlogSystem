@@ -112,3 +112,32 @@ bool UserDB::updateUser(int id, const std::string& email) {
     LOG_INFO("User updated successfully: id=" + std::to_string(id));
     return true;
 }
+
+User* UserDB::getUserById(int id) {
+    auto conn = getConnection();
+    if (!conn) return nullptr;
+
+    std::stringstream ss;
+    ss << "SELECT id, username, password, email, created_at FROM users WHERE id = " << id;
+    
+    if (mysql_query(conn.get(), ss.str().c_str())) {
+        LOG_ERROR(std::string("Failed to get user by id: ") + mysql_error(conn.get()));
+        return nullptr;
+    }
+
+    MYSQL_RES* result = mysql_store_result(conn.get());
+    if (!result) return nullptr;
+
+    User* user = nullptr;
+    if (MYSQL_ROW row = mysql_fetch_row(result)) {
+        user = new User();
+        user->id = std::stoi(row[0]);
+        user->username = row[1];
+        user->password = row[2];
+        user->email = row[3] ? row[3] : "";
+        user->createdAt = row[4] ? row[4] : "";
+    }
+
+    mysql_free_result(result);
+    return user;
+}

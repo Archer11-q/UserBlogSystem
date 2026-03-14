@@ -28,3 +28,13 @@ CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
 Makefile" > .gitignore
+
+# 编译缓存
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# 系统文件
+.DS_Store
+Thumbs.db

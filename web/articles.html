@@ -3,17 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Articles</title>
+  <title>文章列表 - 博客系统</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    #articles {
+      margin-top: 20px;
+    }
+    .article {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    .article h2 {
+      margin: 0 0 10px 0;
+      color: #007bff;
+    }
+    .article .meta {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .article .content {
+      color: #333;
+      line-height: 1.6;
+    }
+    .nav {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .nav a {
+      margin: 0 10px;
+      color: #007bff;
+      text-decoration: none;
+    }
+    .nav a:hover {
+      text-decoration: underline;
+    }
+    #message {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
 </head>
 <body>
-<h1>Articles</h1>
-<div id="article-list"></div>
-<script>
-  fetch('/articles')
-          .then(response => response.text())
-          .then(data => {
-            document.getElementById('article-list').innerText = data;
+  <h1>文章列表</h1>
+  
+  <div class="nav">
+    <a href="/index.html">首页</a>
+    <a href="/login.html">登录</a>
+    <a href="/register.html">注册</a>
+  </div>
+
+  <div id="articles"></div>
+  <div id="message">加载中...</div>
+
+  <script>
+    async function loadArticles() {
+      const articlesDiv = document.getElementById('articles');
+      const messageDiv = document.getElementById('message');
+
+      try {
+        const response = await fetch('/api/articles');
+        const data = await response.json();
+
+        if (response.ok && data.articles) {
+          if (data.articles.length === 0) {
+            messageDiv.textContent = '暂无文章';
+            return;
+          }
+
+          articlesDiv.innerHTML = '';
+          messageDiv.style.display = 'none';
+
+          data.articles.forEach(article => {
+            const articleEl = document.createElement('div');
+            articleEl.className = 'article';
+            articleEl.innerHTML = `
+              <h2>${article.title}</h2>
+              <div class="meta">
+                作者: ${article.author || '未知'} | 
+                发布时间: ${new Date(article.createdAt).toLocaleString()}
+              </div>
+              <div class="content">${article.content}</div>
+            `;
+            articlesDiv.appendChild(articleEl);
           });
-</script>
+        } else {
+          messageDiv.textContent = '加载文章失败';
+        }
+      } catch (error) {
+        console.error('Load articles error:', error);
+        messageDiv.textContent = '网络连接错误，请稍后重试';
+      }
+    }
+
+    // 页面加载时获取文章列表
+    loadArticles();
+  </script>
 </body>
 </html>
+

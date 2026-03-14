@@ -44,7 +44,15 @@ void Router::addDelete(const std::string& path, Handler handler) {
 
 bool Router::route(const HttpRequest& request, HttpResponse& response) {
     for (auto& route : routes) {
-        if (route.method != request.getMethod()) {
+        std::string methodStr;
+        switch (request.getMethod()) {
+    	    case HttpRequest::GET: methodStr = "GET"; break;
+    	    case HttpRequest::POST: methodStr = "POST"; break;
+    	    case HttpRequest::PUT: methodStr = "PUT"; break;
+    	    case HttpRequest::DELETE: methodStr = "DELETE"; break;
+    	    default: methodStr = "UNKNOWN";
+	}
+	if (route.method != methodStr) {
             continue;
         }
         

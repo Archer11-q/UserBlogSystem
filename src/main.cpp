@@ -54,30 +54,31 @@ int main(int argc, char* argv[]) {
     int serverPort = 8080;
     int threadCount = 4;
 
-    // 简单命令行参数解析
-    for (int i = 1; i < argc; i++) {
-        std::string arg = argv[i];
-        if (arg == "--port" && i + 1 < argc) {
+      // 简单命令行参数解析 - 空格格式
+    for (int i = 1; i < argc; i++) { 
+	std::string arg = argv[i]; 
+	if(arg == "--port" && i + 1 < argc) {
             serverPort = std::stoi(argv[++i]);
-        } else if (arg == "--address" && i + 1 < argc) {
+    	} else if (arg == "--address" && i + 1 < argc) {
             serverAddress = argv[++i];
-        } else if (arg == "--threads" && i + 1 < argc) {
+    	} else if (arg == "--threads" && i + 1 < argc) {
             threadCount = std::stoi(argv[++i]);
-        } else if (arg == "--db-host" && i + 1 < argc) {
+    	} else if (arg == "--db-host" && i + 1 < argc) {
             dbHost = argv[++i];
-        } else if (arg == "--db-user" && i + 1 < argc) {
+    	} else if (arg == "--db-user" && i + 1 < argc) {
             dbUser = argv[++i];
-        } else if (arg == "--db-password" && i + 1 < argc) {
+    	} else if (arg == "--db-password" && i + 1 < argc) {
             dbPassword = argv[++i];
-        } else if (arg == "--db-name" && i + 1 < argc) {
+    	} else if (arg == "--db-name" && i + 1 < argc) {
             dbName = argv[++i];
-        }
+    	}
     }
 
     LOG_INFO("Configuration: ");
     LOG_INFO("  Server: " + serverAddress + ":" + std::to_string(serverPort));
     LOG_INFO("  Threads: " + std::to_string(threadCount));
     LOG_INFO("  Database: " + dbHost + ":" + std::to_string(dbPort) + "/" + dbName);
+
 
     // 初始化数据库连接池
     DBConfig dbConfig;
